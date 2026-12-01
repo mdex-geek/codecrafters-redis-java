@@ -21,9 +21,9 @@ public class Main {
          clientSocket = serverSocket.accept();
          InputStream in = clientSocket.getInputStream();
          byte[] buffer = new byte[1024];
-         int bytesRead = in.read(buffer);
+         int bytesRead;
          
-         while(bytesRead != -1){
+         while((bytesRead = in.read(buffer)) != -1){
              clientSocket.getOutputStream().write("+PONG\r\n".getBytes());
          }
          
